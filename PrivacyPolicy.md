@@ -21,6 +21,8 @@ GPS Audio Recorder ("the App") is committed to protecting your privacy. This Pri
 
 ## 1. Information Collected
 
+"Collected" in this policy means recorded by the App and stored on your device. The developer does not receive any of it.
+
 ### 1.1 Audio Recordings
 - The App records audio through your device's microphone when you explicitly start a recording
 - Audio files are saved in AAC format (M4A container)
@@ -169,7 +171,7 @@ Copies in your device backups (see 3.1) remain until those backups are replaced 
 
 ## 7. Children's Privacy
 
-The App does not knowingly collect personal information from children under 13. If you are under 13, please do not use the App without parental consent.
+The App is not directed at children under 13. The developer does not receive personal information from any user, whatever their age.
 
 ---
 
@@ -278,7 +280,7 @@ While all personal data is stored locally on your device, the following security
 - **Version:** 1.1 (iOS)
 - **Last Updated:** December 23, 2026
 - **Changelog:**
-  - 1.1 (December 23, 2026): Optional online address lookup via Apple added (4.5); corrected file access (recordings are not visible in the Files app); device backups mentioned; permission timing corrected; App Store privacy label section made consistent
+  - 1.1 (December 23, 2026): Optional online address lookup via Apple added (4.5); corrected file access (recordings are not visible in the Files app); device backups mentioned; permission timing corrected; App Store privacy label section made consistent; children's privacy section and the meaning of "collected" clarified
   - 1.0 (April 27, 2026): Initial iOS-specific privacy policy based on Android v1.3
 
 ### Key Differences from Android Version
