@@ -1,8 +1,8 @@
 # Privacy Policy for GPS Audio Recorder (iOS)
 
-**Last Updated:** April 27, 2026
+**Last Updated:** December 23, 2026
 
-**Effective Date:** April 27, 2026
+**Effective Date:** December 23, 2026
 
 ---
 
@@ -12,7 +12,8 @@ GPS Audio Recorder ("the App") is committed to protecting your privacy. This Pri
 
 **Key Points:**
 - All data is stored locally on your device
-- No data is sent to external servers
+- No data is sent to the developer; there is no account and no server of our own
+- The only network use: map tiles from Apple, and – only when you tap the globe button – an address lookup at Apple for one recording's coordinates (see 4.5)
 - No third-party analytics or tracking
 - You have full control over your data
 
@@ -33,9 +34,11 @@ GPS Audio Recorder ("the App") is committed to protecting your privacy. This Pri
   3. As a full GPS path inside the M4A file as `rGPS` metadata atom (v1.6.0+)
      - Contains latitude, longitude, timestamp, and accuracy for each recorded point
      - Stored in a custom iTunes metadata tag (readable by ffprobe, MediaInfo, AtomicParsley)
-- GPS coordinates are stored locally and never transmitted
+- GPS coordinates are stored locally. They leave your device only if you share a recording yourself (see 3.3) or use the optional online address lookup (see 4.5)
+- Location is only saved if you allow "Precise Location" in iOS; an approximate location is never stored
 - Location data is used solely to tag recordings with their capture location
-- Location names (country, state/province) are resolved entirely offline using embedded geographical boundary data (Natural Earth, Public Domain). No coordinates are ever transmitted to external services for this purpose.
+- Location names (country, state/province) are resolved entirely offline using embedded geographical boundary data (Natural Earth, Public Domain). No coordinates are transmitted for this purpose.
+- A more detailed place name (town, postal code) is only looked up online when you tap the globe button for a recording (see 4.5)
 
 ### 1.3 Recording Metadata
 - Timestamp (when the recording was created)
@@ -61,17 +64,18 @@ All collected data is used exclusively for the following purposes:
 
 ### 3.1 Local Storage Only
 - **All personal data is stored locally on your device**
-- Audio files are saved in the app's Documents directory (`/Documents/Recordings/`)
-  - Accessible via Files app and iTunes/Finder file sharing
+- Audio files are saved in the app's private Documents directory (`/Documents/Recordings/`)
+  - Not visible to other apps or in the Files app; to export a recording, use the Share function
   - Deleted when app is uninstalled
 - GPS coordinates and metadata are stored in SwiftData (fully sandboxed by iOS)
 - GPS travel path data is embedded directly inside each M4A file as `rGPS` metadata atom
-- **No personal data (audio, GPS, metadata) is transmitted to external servers**
+- **No personal data (audio, GPS, metadata) is transmitted to the developer or to third parties.** The only exception is the optional address lookup described in 4.5, which sends one recording's coordinates to Apple.
+- **Backups:** If you have enabled iCloud Backup or back up your device to a computer, iOS includes the App's recordings and database in that backup, as it does for most apps. These backups are managed by Apple or by your computer under your account; the developer has no access to them.
 
 ### 3.2 Data Access
 - Only you have access to your recordings and location data
 - The App does not share, sell, or transmit your data to third parties
-- Data remains on your device unless you explicitly share recordings using the built-in share function
+- Data remains on your device unless you explicitly share recordings using the built-in share function or use the optional address lookup (4.5)
 
 ### 3.3 File Sharing
 - When you use the "Share" feature, recordings are shared via iOS's standard UIActivityViewController
@@ -91,15 +95,16 @@ The App uses the following third-party components:
 
 ### 4.1 Apple CoreLocation
 - **Purpose:** To obtain GPS coordinates for location tagging
-- **Data Collected:** Latitude and longitude at the time of recording
-- **Data Sharing:** Location data is NOT shared with Apple or any third party
+- **Data Collected:** Latitude and longitude at the time of recording (and, if GPS path tracking is enabled, during the recording)
+- **Data Sharing:** The App does not send your recording locations to Apple or any third party, except for the optional address lookup (4.5)
+- While the map is open, it shows your current position (processed on your device)
 - **Privacy Policy:** https://www.apple.com/privacy/
 
 ### 4.2 Apple MapKit
 - **Purpose:** To display recordings on a map
 - **Data Collected:** Map tiles are downloaded from Apple's servers based on your map view
-- **Data Transmitted:** Map tile requests (coordinates of visible map area) are sent to Apple servers
-- **Data NOT Shared:** Your recording locations, audio files, or GPS coordinates are never transmitted
+- **Data Transmitted:** Map tile requests (coordinates of the visible map area) are sent to Apple servers. When the map shows your recordings, the visible area naturally includes their surroundings.
+- **Data NOT Shared:** Your audio files, GPS travel paths, and the exact coordinates of individual recordings are not transmitted for map display
 - **Privacy Policy:** https://www.apple.com/privacy/
 
 ### 4.3 Natural Earth (Offline Geocoding)
@@ -114,6 +119,13 @@ The App uses the following third-party components:
 - **Data Transmitted:** None – no audio files or metadata are sent to any server
 - **Framework:** Apple's native AVFoundation framework
 
+### 4.5 Apple Geocoding (Optional Online Address Lookup)
+- **Purpose:** To show a more detailed place name (town, postal code) for a recording
+- **When:** Only when you tap the globe button for a recording in the archive. Nothing is looked up automatically.
+- **Data Transmitted:** The latitude and longitude of that one recording are sent to Apple's geocoding service (via Apple's CoreLocation framework). No audio, no travel path, no names or tags.
+- **Result:** The returned place name is stored locally with the recording
+- **Privacy Policy:** https://www.apple.com/privacy/
+
 **Important:** The App does not use analytics, crash reporting, or advertising services.
 
 ---
@@ -125,11 +137,11 @@ The App requires the following iOS permissions:
 | Permission | Purpose | When Used |
 |------------|---------|-----------|
 | `NSMicrophoneUsageDescription` | To capture audio recordings | When you tap the record button |
-| `NSLocationWhenInUseUsageDescription` | To obtain precise GPS coordinates | When you start a recording |
+| `NSLocationWhenInUseUsageDescription` | To obtain precise GPS coordinates | Requested when you first open the App; used during recordings and to show your position on the map |
 | `UIBackgroundModes: audio` | To continue recording when app is in background | During active recordings |
 | `UIBackgroundModes: location` | To record GPS while recording in background | During active recordings |
 
-All permissions are requested only when needed and can be revoked at any time in iOS Settings.
+The microphone permission is requested the first time you start a recording, the location permission when you first open the App. Both can be revoked at any time in iOS Settings.
 
 ---
 
@@ -150,6 +162,8 @@ To completely remove all app data:
 1. iOS Settings → General → iPhone Storage → GPS Audio Recorder
 2. Tap "Delete App"
 3. Or: Long-press app icon on Home Screen → Remove App → Delete App
+
+Copies in your device backups (see 3.1) remain until those backups are replaced or deleted according to your backup settings.
 
 ---
 
@@ -186,7 +200,7 @@ chosen destination service.
 
 ## 10. International Users
 
-The App is designed to work globally. All data processing occurs locally on your device, regardless of your location. No data is transferred across borders or to external servers for processing.
+The App is designed to work globally. All data processing occurs locally on your device, regardless of your location. No data is transferred to the developer. Map tiles and the optional address lookup (4.5) are provided by Apple, which may process these requests on servers outside your country.
 
 ---
 
@@ -218,11 +232,11 @@ You can withdraw consent at any time by revoking permissions in iOS Settings or 
 
 While all personal data is stored locally on your device, the following security practices are implemented:
 
-- Audio files are stored in app's Documents directory (accessible via Files app, deleted on uninstall)
+- Audio files are stored in the app's private Documents directory (not accessible to other apps, deleted on uninstall)
 - iOS App Sandbox protects all data from other apps
 - Database is protected by iOS sandboxing (not accessible without jailbreak)
-- No personal data transmission (only map tiles are downloaded from Apple)
-- Map tile downloads use standard HTTPS connections
+- No personal data is transmitted to the developer; network use is limited to map tiles and the optional address lookup, both provided by Apple
+- Map tile downloads and address lookups are handled by Apple's frameworks over encrypted (HTTPS) connections
 - Device-level security (passcode, Face ID, Touch ID, device encryption) is recommended for additional protection
 
 **Important:** When sharing recordings, be aware that GPS metadata is embedded in the file. The app shows a warning before sharing (v1.6.1+).
@@ -239,14 +253,14 @@ While all personal data is stored locally on your device, the following security
 
 **What the App Does NOT Do:**
 - ❌ Send recording files to servers
-- ❌ Send GPS coordinates to third-party servers
-- ❌ Share personal data with third parties (except Apple MapKit for map display)
+- ❌ Send GPS coordinates anywhere – except one recording's coordinates to Apple when you tap the address lookup
+- ❌ Share personal data with third parties (Apple only provides map tiles and the optional address lookup)
 - ❌ Use analytics or tracking services
 - ❌ Display advertisements
 - ❌ Access your contacts, photos, or other files
 
 **Your Control:**
-- ✅ All data stays on your device
+- ✅ All data stays on your device (and in your own device backups, if enabled)
 - ✅ Delete recordings anytime
 - ✅ Revoke permissions anytime in iOS Settings
 - ✅ Export your data via share function
@@ -261,9 +275,11 @@ While all personal data is stored locally on your device, the following security
 
 ## Document Version
 
-- **Version:** 1.0 (iOS)
-- **Last Updated:** April 27, 2026
-- **Changelog:** Initial iOS-specific privacy policy based on Android v1.3
+- **Version:** 1.1 (iOS)
+- **Last Updated:** December 23, 2026
+- **Changelog:**
+  - 1.1 (December 23, 2026): Optional online address lookup via Apple added (4.5); corrected file access (recordings are not visible in the Files app); device backups mentioned; permission timing corrected; App Store privacy label section made consistent
+  - 1.0 (April 27, 2026): Initial iOS-specific privacy policy based on Android v1.3
 
 ### Key Differences from Android Version
 
@@ -280,17 +296,6 @@ While all personal data is stored locally on your device, the following security
 
 ---
 
-## App Store Privacy Labels (for reference)
+## App Store Privacy Label (for reference)
 
-When submitting to the App Store, the following privacy labels apply:
-
-| Data Type | Collected? | Linked to User? | Used for Tracking? |
-|-----------|------------|-----------------|---------------------|
-| Audio Data | Yes | No | No |
-| Location (Precise) | Yes | No | No |
-| Usage Data | No | N/A | N/A |
-| Diagnostics | No | N/A | N/A |
-| Contact Info | No | N/A | N/A |
-| Identifiers | No | N/A | N/A |
-
-**Privacy Practices:** Data is not collected (all processing happens on-device), Data is not shared with third parties.
+The App's App Store privacy label is **"Data Not Collected"**: audio, location and metadata stay on your device, and the developer receives no data. The optional address lookup (4.5) is a request to Apple's service that is answered in real time; its result is stored only on your device.
